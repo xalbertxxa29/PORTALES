@@ -1,0 +1,70 @@
+/* Tipografía / colores base */
+body{font-family:'Montserrat',sans-serif;color:#1c1d1f;background:#f3f4f6}
+
+/* Secciones y transiciones */
+.section{display:none;animation:fadeIn .5s ease-in-out}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.page-transition-exit{animation:fadeOut .4s ease-in-out forwards}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+
+/* Aparecer al hacer scroll */
+.animated-element{opacity:0;transform:translateY(30px);transition:opacity .6s ease-out,transform .6s ease-out}
+.animated-element.is-visible{opacity:1;transform:translateY(0)}
+.animated-element.delay-1{transition-delay:.2s}
+.animated-element.delay-2{transition-delay:.4s}
+
+/* Hero con efecto 3D sutil */
+.hero-section{perspective:1000px}
+.hero-section>div>div{transition:transform .1s ease-out}
+
+/* Preloader */
+.page-loader-overlay{position:fixed;inset:0;background:#fff;display:flex;justify-content:center;align-items:center;z-index:9999;transition:opacity .75s ease-out,visibility .75s;visibility:visible}
+.page-loader-overlay.hidden{opacity:0;visibility:hidden}
+.page-loader-overlay .spinner{width:50px;height:50px;border:5px solid rgba(204,24,30,.3);border-top-color:#cc181e;border-radius:50%;animation:spin 1s ease-in-out infinite}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:1000;animation:fadeIn .3s ease-in-out}
+.modal-content{position:relative;background:#fff;padding:2.5rem;border-radius:.75rem;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);width:90%;max-width:450px;animation:slideUp .4s ease-out}
+#close-modal-btn{font-size:2rem;line-height:1}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.spinner{width:24px;height:24px;border:4px solid rgba(255,255,255,.3);border-radius:50%;border-top-color:#fff;animation:spin 1s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Sidebar + layout dashboard */
+.sidebar{position:fixed;top:0;left:0;height:100%;width:260px;background:#1f2937;color:#fff;z-index:100;transition:transform .3s ease-in-out}
+.sidebar-logo{height:110px}
+.sidebar-link{display:flex;align-items:center;padding:1rem 1.5rem;color:#d1d5db;font-weight:600;transition:background-color .2s,color .2s,transform .2s}
+.sidebar-link:hover{background:#374151;color:#fff;transform:translateX(5px)}
+.sidebar-link.active{background:#cc181e;color:#fff;border-right:4px solid #f87171}
+.main-content{transition:margin-left .3s ease-in-out,filter .3s ease-in-out}
+.dashboard-view{animation:fadeIn .4s ease-in-out}
+@media(min-width:768px){.main-content{margin-left:260px}}
+@media(max-width:767px){.sidebar{transform:translateX(-100%)}.sidebar.active{transform:translateX(0)}.main-content.sidebar-active{filter:blur(4px) brightness(.6)}}
+
+/* KPI Grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:1024px){.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi-card{background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;padding:18px;box-shadow:0 10px 20px -10px rgba(0,0,0,.15);display:flex;flex-direction:column;gap:4px}
+.kpi-label{font-weight:700;font-size:.85rem;color:#6b7280;letter-spacing:.02em}
+.kpi-value{font-weight:900;font-size:1.8rem;color:#111827}
+
+/* Stat cards (Sobre Liderman) */
+.stat-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.stat-value{font-size:2rem;font-weight:900;color:#111827}
+.stat-label{font-size:.9rem;color:#6b7280}
+
+/* Servicios: cards con hover */
+.svc-card{position:relative;background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px;text-align:center;box-shadow:0 10px 25px -12px rgba(0,0,0,.15);transition:transform .25s ease,box-shadow .25s ease}
+.svc-card:hover{transform:translateY(-4px);box-shadow:0 18px 35px -15px rgba(0,0,0,.25)}
+.svc-title{font-size:1.25rem;font-weight:800;margin-bottom:.5rem;color:#b91c1c}
+.svc-desc{color:#6b7280}
+.svc-hover{position:absolute;inset:0;border-radius:16px;background:rgba(31,41,55,.95);color:#fff;padding:26px;opacity:0;transition:opacity .25s ease;display:flex;align-items:center;justify-content:center;text-align:left}
+.svc-card:hover .svc-hover{opacity:1}
+
+/* Leaflet popup */
+.leaflet-popup-content-wrapper{background:#1f2937;color:#fff;border-radius:8px;box-shadow:0 3px 14px rgba(0,0,0,.4)}
+.leaflet-popup-content{font-family:'Montserrat',sans-serif;margin:15px 20px}
+.leaflet-popup-content .popup-title{font-weight:900;font-size:1rem;color:#cc181e;margin-bottom:5px}
+.leaflet-popup-content .popup-address{font-size:.85rem;color:#d1d5db}
+.leaflet-popup-tip-container{visibility:hidden}
